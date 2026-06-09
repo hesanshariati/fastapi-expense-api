@@ -64,10 +64,14 @@ def register(body: RegisterIn, db: Session = Depends(get_db), t: Callable = Depe
 
 
 @router.post("/login")
-def login(body: LoginIn, response: Response, db: Session = Depends(get_db), t: Callable = Depends(get_t)):
+def login(
+    body: LoginIn, response: Response, db: Session = Depends(get_db), t: Callable = Depends(get_t)
+):
     user = db.query(User).filter(User.username == body.username).first()
     if not user or not verify_password(body.password, user.hashed_password):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=t("invalid_credentials"))
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail=t("invalid_credentials")
+        )
     _set_auth_cookies(response, user.id)
     return {"message": t("logged_in")}
 

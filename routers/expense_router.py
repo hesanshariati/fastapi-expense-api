@@ -123,9 +123,7 @@ def delete_expense(
 
 
 def _get_owned(expense_id: int, user_id: int, db: Session, t: Callable) -> Expense:
-    expense = db.query(Expense).filter(
-        Expense.id == expense_id, Expense.user_id == user_id
-    ).first()
+    expense = db.query(Expense).filter(Expense.id == expense_id, Expense.user_id == user_id).first()
     if not expense:
         raise HTTPException(status_code=404, detail=t("expense_not_found"))
     return expense

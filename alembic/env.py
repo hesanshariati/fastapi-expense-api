@@ -7,8 +7,8 @@ from alembic import context
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from database import Base
-import models  # noqa: F401 — registers all models on Base.metadata
+from database import Base  # noqa: E402
+import models  # noqa: E402, F401 — registers all models on Base.metadata
 
 config = context.config
 if config.config_file_name is not None:
