@@ -1,0 +1,42 @@
+# Persian (Farsi) translations
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+
+msgid "registered_successfully"
+msgstr "ثبت‌نام با موفقیت انجام شد"
+
+msgid "logged_in"
+msgstr "با موفقیت وارد شدید"
+
+msgid "logged_out"
+msgstr "با موفقیت خارج شدید"
+
+msgid "token_refreshed"
+msgstr "توکن دسترسی تجدید شد"
+
+msgid "username_taken"
+msgstr "این نام کاربری قبلاً ثبت شده است"
+
+msgid "invalid_credentials"
+msgstr "نام کاربری یا رمز عبور اشتباه است"
+
+msgid "not_authenticated"
+msgstr "احراز هویت الزامی است"
+
+msgid "invalid_or_expired_token"
+msgstr "توکن نامعتبر یا منقضی شده است"
+
+msgid "wrong_token_type"
+msgstr "نوع توکن اشتباه است"
+
+msgid "user_not_found"
+msgstr "کاربر یافت نشد یا غیرفعال است"
+
+msgid "no_refresh_token"
+msgstr "توکن بازیابی ارائه نشده است"
+
+msgid "expense_not_found"
+msgstr "هزینه مورد نظر یافت نشد"

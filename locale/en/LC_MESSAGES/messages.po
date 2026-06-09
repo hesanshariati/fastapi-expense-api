@@ -1,0 +1,44 @@
+# English translations
+# FIRST FIELD: msgid  — the key used in code
+# SECOND FIELD: msgstr — the displayed text
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "registered_successfully"
+msgstr "Registered successfully"
+
+msgid "logged_in"
+msgstr "Logged in successfully"
+
+msgid "logged_out"
+msgstr "Logged out successfully"
+
+msgid "token_refreshed"
+msgstr "Access token refreshed"
+
+msgid "username_taken"
+msgstr "Username already taken"
+
+msgid "invalid_credentials"
+msgstr "Invalid username or password"
+
+msgid "not_authenticated"
+msgstr "Authentication required"
+
+msgid "invalid_or_expired_token"
+msgstr "Invalid or expired token"
+
+msgid "wrong_token_type"
+msgstr "Wrong token type"
+
+msgid "user_not_found"
+msgstr "User not found or inactive"
+
+msgid "no_refresh_token"
+msgstr "No refresh token provided"
+
+msgid "expense_not_found"
+msgstr "Expense not found"

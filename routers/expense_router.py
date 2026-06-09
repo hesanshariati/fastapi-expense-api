@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Callable
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, field_validator
@@ -6,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from auth import get_current_user
 from database import get_db
+from i18n import get_t
 from models import Category, Expense, User
 
 router = APIRouter(prefix="/expenses", tags=["expenses"])
@@ -55,6 +57,7 @@ def create_expense(
     body: ExpenseIn,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    t: Callable = Depends(get_t),
 ):
     cat = _get_or_create_category(db, body.category.value)
     expense = Expense(
@@ -83,8 +86,9 @@ def get_expense(
     expense_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    t: Callable = Depends(get_t),
 ):
-    expense = _get_owned(expense_id, current_user.id, db)
+    expense = _get_owned(expense_id, current_user.id, db, t)
     return _to_out(expense)
 
 
@@ -94,8 +98,9 @@ def update_expense(
     body: ExpenseIn,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    t: Callable = Depends(get_t),
 ):
-    expense = _get_owned(expense_id, current_user.id, db)
+    expense = _get_owned(expense_id, current_user.id, db, t)
     cat = _get_or_create_category(db, body.category.value)
     expense.description = body.description
     expense.amount = body.amount
@@ -110,18 +115,19 @@ def delete_expense(
     expense_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    t: Callable = Depends(get_t),
 ):
-    expense = _get_owned(expense_id, current_user.id, db)
+    expense = _get_owned(expense_id, current_user.id, db, t)
     db.delete(expense)
     db.commit()
 
 
-def _get_owned(expense_id: int, user_id: int, db: Session) -> Expense:
+def _get_owned(expense_id: int, user_id: int, db: Session, t: Callable) -> Expense:
     expense = db.query(Expense).filter(
         Expense.id == expense_id, Expense.user_id == user_id
     ).first()
     if not expense:
-        raise HTTPException(status_code=404, detail="Expense not found")
+        raise HTTPException(status_code=404, detail=t("expense_not_found"))
     return expense
 
 
